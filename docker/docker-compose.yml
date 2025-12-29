@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  nidps:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: nidps-system
+    network_mode: host
+    privileged: true
+    volumes:
+      - ../nidps_database:/app/nidps_database
+      - ../logs:/app/logs
+      - /var/log:/var/log:ro
+    environment:
+      - NIDPS_INTERFACE=eth0
+      - NIDPS_LOG_LEVEL=INFO
+    restart: unless-stopped
+    
+  # Optional: Database for persistent storage
+  database:
+    image: postgres:15
+    container_name: nidps-db
+    environment:
+      POSTGRES_DB: nidps
+      POSTGRES_USER: nidps
+      POSTGRES_PASSWORD: secure_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

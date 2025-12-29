@@ -1,0 +1,28 @@
+*.o
+*.obj
+*.exe
+nidps
+build/
+*.log
+nidps_database/
+*.img
+*.joblib
+*.onnx
+*.csv
+*.json
+.vscode/
+.vs/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+# Node
+node_modules/
+
+# Env
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
